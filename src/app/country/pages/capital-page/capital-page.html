@@ -1,0 +1,22 @@
+<div class="mt-5">
+  <app-form-component (nameSearch)="getCapitaName($event)"></app-form-component>
+  <div class="mt-4">
+    <div class="grid grid-cols-5 gap-3">
+        @if (loading()) { 
+            @if (capitals().length > 0) {
+                @for (item of capitals(); track $index) {
+                    <app-card-country [countryData]="item"></app-card-country>
+                } 
+            }@else {
+                <div>
+                    <img src="/assets/img/loading.gif" alt="load">
+                </div>
+            }
+        }@else {
+            <div class="flex p-5 rounded-sm justify-center w-300 bg-stone-100">
+                <h2 class="font-bold">No hay datos</h2>
+            </div>
+        }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+<form class="flex justify-center" action="" [formGroup]="formGroup" (ngSubmit)="submitAction()">
+  <div>
+    <input
+      type="text"
+      placeholder="Buscar...."
+      class="w-200 p-3 h-10 outline-none shadow-sm rounded-sm"
+      [ngClass]="{
+        'border-1':this.getFormTypes('buscador').touched && this.getFormTypes('buscador').value == '',
+        'border-red-700':this.getFormTypes('buscador').touched && this.getFormTypes('buscador').value == '',
+        'text-red-700':this.getFormTypes('buscador').touched && this.getFormTypes('buscador').value == ''
+      }"
+      formControlName="buscador"
+    />
+    @if (this.getFormTypes('buscador').touched && this.getFormTypes('buscador').value == '') {
+        <p class="text-red-700 mt-2">Debe ingresar un valor</p>
+    }
+  </div>
+  <button
+    type="button"
+    class="bg-indigo-400 w-10 h-10 rounded-sm text-stone-50 hover:bg-indigo-600 delay-100 cursor-pointer ms-2"
+    (click)="resetAction()"
+  >
+    <i class="fa-solid fa-arrow-rotate-left"></i>
+  </button>
+  <button type="submit"
+    class="bg-indigo-400 w-10 h-10 rounded-sm text-stone-50 hover:bg-indigo-600 delay-100 cursor-pointer ms-2"
+  >
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </button>
+</form>

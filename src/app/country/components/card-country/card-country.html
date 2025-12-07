@@ -1,0 +1,21 @@
+<div class="border-none h-100 shadow-sm">
+    <div class="flex justify-center">
+        <img class="rounded-sm p-3 h-30" [src]="countryData.flags.png" alt="Flag country">
+    </div>
+    <div>
+        <p class="text-center font-bold">{{countryData.name.common}}</p>
+        <div>
+            <ul class="list-none text-center">
+                <li>Capital: {{countryData.capital ? countryData.capital[0] :''}}</li>
+                <li>Region: {{countryData.region}}</li>
+                <li>Subregion: {{countryData.subregion}}</li>
+            </ul>
+            <div class="text-center"><p>Limitrofes:</p></div>
+            <div class="grid grid-cols-5 p-1 gap-1 mt-2">
+                @for (item of countryData.borders; track $index) {
+                    <button class="bg-purple-800 text-stone-50 p-1 rounded-sm">{{item}}</button> 
+                }
+            </div>
+        </div>
+    </div>
+</div>
